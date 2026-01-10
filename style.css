@@ -98,6 +98,47 @@ p {
 
 /*================ Compontents ==============*/
 
+
+.preloader{
+  height: 100vh;
+  background-color: var(--color-gray-light);
+  position: fixed;
+  width: 100%;
+
+  z-index: 99;
+
+  .preloader__circle{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #fff;
+    position: absolute;
+     top: calc(50% - 50px );
+    left: calc(50% - 50px ); 
+    box-shadow: 0 1px 5px 0 rgba(35,181,185,0.15);
+    border: 1px solid #fff;
+    border-top-color: #b6876b;
+    animation: spin 2s infinite ease;
+
+    /* top: 50%;
+    left: 50%;
+    transform: translate(-50% , -50%); */
+    /* top: 50%;
+    left: 50%;
+    margin: -50px; */
+  }
+
+  img{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50% , -50%);
+  }
+
+}
+
+
+
 /* header */
 
 /* nesting */
@@ -137,6 +178,16 @@ p {
   }
 }
 
+
+.fixed-bar{
+  position: fixed;
+  width: 100%;
+  z-index: 80;
+  box-shadow: 0 10px 15px rgba(25,25,25,0.1);
+  animation: fadeInDown 300ms ;
+}
+
+
 /* hero */
 
 .hero {
@@ -154,6 +205,12 @@ p {
     left: 10%;
     color: var(--color-text-light);
     width: 40%;
+    transform: translateX(-700px);
+
+
+    .hero__content-icon{
+      animation: spin 20s infinite linear;
+    }
 
     .hero__heading {
       margin: var(--spacing-sm) 0px;
@@ -193,14 +250,16 @@ p {
   height: 650px;
   margin: 100px auto;
 
-  .offers__item {
-    display: inline-block;
+  .offers__item{
     width: 33%;
+    display: inline-block;
+    transform: translateY(600px);
+    opacity: 0;
 
-    .img__container {
-      padding: 40px;
+    .offers__image-container{
+        padding: var(--spacing-lg);
 
-      img {
+      .offers__image{
         width: 100%;
       }
     }
@@ -466,3 +525,48 @@ color: var(--color-primary);
   margin-top:10px ;
 }
 
+@keyframes spin {
+  from{
+
+    rotate: 0deg;
+  }
+  to{
+    rotate: 360deg;
+
+  }
+  
+}
+
+@keyframes fadeInDown {
+  from{
+
+    transform: translateY(-80px);
+    opacity: 0;
+  }
+
+  to{
+
+    transform: translateY(0px);
+    opacity: 1;
+
+
+  }
+  
+}
+
+@keyframes fadeInUp {
+  from{
+
+    transform: translateY(600px);
+    opacity: 0;
+  }
+
+  to{
+
+    transform: translateY(0px);
+    opacity: 1;
+
+
+  }
+  
+}
